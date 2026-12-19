@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>HTML → APK</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0ZjQ2ZTUiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM3YzNhZWQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMDI2ZDMiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImdsIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4yOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJhciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZkZTY4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZiOTIzYyIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTYiIGZpbGw9InVybCgjYmcpIi8+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iMjU2IiByeD0iMTE2IiBmaWxsPSJ1cmwoI2dsKSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNzAgMTUwIEw4NCAyMzYgTDE3MCAzMjIiLz4KPHBhdGggZD0iTTM0MiAxNTAgTDQyOCAyMzYgTDM0MiAzMjIiLz4KPC9nPgo8cGF0aCBkPSJNMjU2IDk4IFYyNjIiIHN0cm9rZT0idXJsKCNhcikiIHN0cm9rZS13aWR0aD0iNDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNMjA0IDIyNiBMMzA4IDIyNiBMMjU2IDI4NCBaIiBmaWxsPSJ1cmwoI2FyKSIgc3Ryb2tlPSJ1cmwoI2FyKSIgc3Ryb2tlLXdpZHRoPSIyNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTUwIDM3MiBIMzYyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#f4f5fd;--card:rgba(255,255,255,.82);--tx:#14172b;--mu:#697091;--ac:#5b5bf0;--ac2:#9b5cf6;--ac3:#d946ef;--bd:rgba(99,102,241,.16);--fld:#fff;--ok:#12a76a;--er:#e5484d;--sh:0 10px 40px rgba(60,50,160,.12)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d1c;--card:rgba(24,27,52,.78);--tx:#eef0ff;--mu:#9ea5ca;--bd:rgba(139,140,255,.18);--fld:#12142b;--sh:0 10px 40px rgba(0,0,0,.45)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;position:relative;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.45;z-index:0;pointer-events:none;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#6366f1;top:-100px;left:-90px}
+.b2{width:320px;height:320px;background:#d946ef;bottom:-110px;right:-90px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(40px,30px) scale(1.12)}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px calc(env(safe-area-inset-bottom,0px) + 36px)}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px;animation:up .6s both}
+header svg{width:58px;height:58px;flex:none;border-radius:16px;box-shadow:0 8px 24px rgba(99,70,229,.4)}
+h1{margin:0;font-size:25px;letter-spacing:-.4px;line-height:1.15}
+.sub{color:var(--mu);margin:3px 0 0;font-size:13px}
+.stepper{display:flex;align-items:center;margin:0 4px 18px;animation:up .6s .08s both}
+.dot{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--mu);font-weight:600;min-width:58px}
+.dot b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--fld);border:2px solid var(--bd);font-size:14px;transition:.35s}
+.dot.act b{background:linear-gradient(135deg,var(--ac),var(--ac3));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(124,58,237,.45);transform:scale(1.1)}
+.dot.act{color:var(--tx)}
+.dot.done b{background:var(--ok);border-color:transparent;color:#fff}
+.line{flex:1;height:3px;background:var(--bd);border-radius:3px;margin:0 2px 18px;overflow:hidden}
+.line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac3));transition:width .5s}
+.card{background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--bd);border-radius:24px;padding:20px;box-shadow:var(--sh)}
+.step{display:none}
+.step.on{display:block;animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+.step.back.on{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(34px)}}
+@keyframes inb{from{opacity:0;transform:translateX(-34px)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+h2{font-size:18px;margin:0 0 4px;letter-spacing:-.2px}
+.hint{color:var(--mu);font-size:13px;margin:0 0 16px}
+.drop{display:block;border:2px dashed var(--bd);border-radius:20px;padding:34px 14px;text-align:center;cursor:pointer;transition:.25s;background:linear-gradient(180deg,rgba(99,102,241,.05),transparent)}
+.drop.on,.drop:hover{border-color:var(--ac);background:rgba(91,91,240,.1);transform:translateY(-2px)}
+.drop .ic{width:60px;height:60px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac3));color:#fff;font-size:28px;box-shadow:0 8px 22px rgba(124,58,237,.4);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.drop b{font-size:16px}
+.drop span{display:block;color:var(--mu);font-size:12.5px;margin-top:6px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g .w{grid-column:1/-1}
+label.f{display:block;font-size:12px;font-weight:600;color:var(--mu)}
+input[type=text],input[type=password],input[type=number],select{width:100%;margin-top:5px;padding:12px 13px;border-radius:13px;border:1.5px solid var(--bd);background:var(--fld);color:var(--tx);font:inherit;font-weight:400;outline:0;transition:.2s}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(91,91,240,.15)}
+input[type=color]{width:100%;height:46px;margin-top:5px;border:1.5px solid var(--bd);border-radius:13px;background:var(--fld);padding:4px}
+input[type=file]{width:100%;margin-top:5px;font:inherit;font-size:13px;color:var(--mu)}
+.ic-row{display:flex;align-items:center;gap:12px}
+.ic-row img{width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--bd);display:none}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:14px;background:var(--fld);font-size:14px;cursor:pointer;color:var(--tx);font-weight:500}
+.sw input{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:26px;background:var(--bd);position:relative;flex:none;transition:.25s;margin:0;cursor:pointer}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:.25s}
+.sw input:checked{background:linear-gradient(135deg,var(--ac),var(--ac3))}
+.sw input:checked::after{transform:translateX(18px)}
+.sum{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:13px;background:var(--fld);border:1px solid var(--bd);font-size:14px}
+.sum li span{color:var(--mu)}.sum li b{text-align:right;word-break:break-all}
+.nav{display:flex;gap:10px;margin-top:20px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:15px;padding:15px;font:700 16px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2) 55%,var(--ac3));background-size:140% 100%;cursor:pointer;box-shadow:0 8px 22px rgba(124,58,237,.38);transition:.25s}
+.btn:hover{background-position:100% 0;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;transform:none}
+.btn.gh{background:var(--fld);color:var(--tx);box-shadow:none;border:1.5px solid var(--bd);flex:0 0 36%}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.bar{height:12px;background:var(--bd);border-radius:12px;overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac3),var(--ac));background-size:200% 100%;animation:sl 1.6s linear infinite;transition:width .5s;border-radius:12px}
+@keyframes sl{to{background-position:-200% 0}}
+#st{margin:12px 0 0;font-weight:600}
+#res{margin-top:4px}
+.er{color:var(--er)}.ok{color:var(--ok)}
+.note{font-size:12.5px;color:var(--mu);margin:10px 0 0}
+a{color:var(--ac)}
+.selfb{margin-top:16px;padding:14px;border-radius:16px;border:1.5px solid var(--bd);background:linear-gradient(135deg,rgba(91,91,240,.12),rgba(217,70,239,.1))}
+.selfb b{display:block;margin-bottom:4px}
+.selfb p{margin:0 0 10px;font-size:13px;color:var(--mu)}
+footer{text-align:center;color:var(--mu);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+<header>
+<svg aria-label="HTML to APK logosu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"></stop><stop offset="0.55" stop-color="#7c3aed"></stop><stop offset="1" stop-color="#c026d3"></stop></linearGradient>
+<linearGradient id="lgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="lar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"></stop><stop offset="1" stop-color="#fb923c"></stop></linearGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#lbg)"></rect>
+<rect width="512" height="256" rx="116" fill="url(#lgl)"></rect>
+<g fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+<path d="M170 150 L84 236 L170 322"></path>
+<path d="M342 150 L428 236 L342 322"></path>
+</g>
+<path d="M256 98 V262" stroke="url(#lar)" stroke-width="40" stroke-linecap="round" fill="none"></path>
+<path d="M204 226 L308 226 L256 284 Z" fill="url(#lar)" stroke="url(#lar)" stroke-width="24" stroke-linejoin="round"></path>
+<path d="M150 372 H362" stroke="#fff" stroke-width="38" stroke-linecap="round"></path>
+</svg>
+
+<div><h1>HTML → APK</h1><p class="sub">HTML projeni dakikalar içinde kurulabilir Android uygulamasına çevir.</p></div>
+</header>
+
+<div class="stepper" id="stp">
+<div class="dot act"><b>1</b>Dosyalar</div><div class="line"><i></i></div>
+<div class="dot"><b>2</b>Ayarlar</div><div class="line"><i></i></div>
+<div class="dot"><b>3</b>Derle</div>
+</div>
+
+<div class="card">
+
+<section class="step on" id="s1">
+<h2>Proje dosyaların</h2>
+<p class="hint">HTML dosyanı veya tüm projeni içeren ZIP'i ekle.</p>
+<label class="drop" id="drop">
+<input type="file" id="fi" multiple="" hidden="">
+<div class="ic">⬆</div>
+<b>Dosya seç veya buraya bırak</b>
+<span id="finfo">HTML, ZIP, CSS, JS, JSON, PNG, JPG, SVG, WEBP</span>
+</label>
+<div class="selfb" id="selfb" hidden=""><b>📲 Uygulama içinde kurulum</b><p>Bu kopya APK'yı kendi içinde kuramaz. Önce bu aracın kendisini bir kez derleyip kur; sonra "APK'yı kur" tuşu doğrudan çalışır.</p><button class="btn" id="selfgo">Kurulum destekli sürümü derle</button></div>
+<div class="nav"><button class="btn" id="n1">Devam →</button></div>
+</section>
+
+<section class="step" id="s2">
+<h2>Uygulama ayarları</h2>
+<p class="hint">Adını, paketini ve görünümünü belirle.</p>
+<div class="g">
+<label class="f w">Uygulama adı<input type="text" id="name" value="Uygulamam"></label>
+<label class="f w">Paket adı<input type="text" id="pkg" value="com.ornek.uygulama"></label>
+<label class="f">Sürüm<input type="text" id="vn" value="1.0"></label>
+<label class="f">Sürüm kodu<input type="number" id="vc" value="1" min="1"></label>
+<label class="f">Durum çubuğu rengi<input type="color" id="sc" value="#000000"></label>
+<label class="f">Ekran yönü<select id="ori"><option value="unspecified">Otomatik</option><option value="portrait">Dikey</option><option value="landscape">Yatay</option></select></label>
+<label class="f w">Uygulama simgesi (PNG, isteğe bağlı)
+<div class="ic-row"><img id="icp" alt=""><input type="file" id="ic" accept="image/png"></div></label>
+<label class="sw"><span>Tam ekran</span><input type="checkbox" id="fs"></label>
+<label class="sw"><span>Ekran açık kalsın</span><input type="checkbox" id="aw"></label>
+<label class="sw w"><span>İnternet erişimi</span><input type="checkbox" id="net" checked=""></label>
+</div>
+<div class="nav"><button class="btn gh" id="b2">← Geri</button><button class="btn" id="n2">Devam →</button></div>
+</section>
+
+<section class="step" id="s3">
+<h2>Hazırız</h2>
+<p class="hint">Özeti kontrol et ve derlemeyi başlat. Derleme ücretsiz GitHub sunucularında yapılır.</p>
+<ul class="sum" id="sum"></ul>
+<div class="selfb" id="tkbox" hidden=""><b>🔑 GitHub anahtarı</b><p>Bir kez gir, bu cihazda saklanır. (github.com/settings/tokens → classic, repo + workflow)</p><input type="password" id="tki" placeholder="ghp_..."></div>
+<button class="btn" id="go">🚀 APK oluştur</button>
+<div id="prog" hidden="">
+<div class="bar"><i id="bi"></i></div>
+<p id="st"></p>
+<div id="res"></div>
+</div>
+<div class="nav"><button class="btn gh" id="b3" style="flex:1">← Geri</button></div>
+</section>
+
+</div>
+<footer>HTML → APK · test (debug) imzalı APK üretir</footer>
+</main>
+
+<script>
+const SRC=('<!DOCTYPE html>\n'+document.documentElement.outerHTML).replace(/ghp_[A-Za-z0-9]{20,}/g,'');
+const SELF_ICON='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';
+const $=id=>document.getElementById(id);
+const OK=new Set('html htm css js json png jpg jpeg svg webp gif ico txt woff woff2 ttf'.split(' '));
+let files=[];
+
+// ---- ayarları hatırla
+['name','pkg','vn','vc','sc','ori'].forEach(k=>{const v=localStorage.getItem('ha_'+k);if(v)$(k).value=v});
+
+// ---- dosya seçimi
+$('fi').onchange=e=>load([...e.target.files]);
+const dr=$('drop');
+dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};
+dr.ondragleave=()=>dr.classList.remove('on');
+dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');load([...e.dataTransfer.files])};
+
+const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+const ext=n=>(n.split('.').pop()||'').toLowerCase();
+
+async function load(list){
+  try{
+    let out=[];
+    for(const f of list){
+      if(ext(f.name)==='zip'){
+        const z=await JSZip.loadAsync(f);
+        for(const [p,e] of Object.entries(z.files)){
+          if(e.dir||p.includes('__MACOSX')||p.endsWith('.DS_Store'))continue;
+          out.push({path:p,b64:await e.async('base64')});
+        }
+      }else out.push({path:f.name,b64:await b64(f)});
+    }
+    out=out.filter(f=>!f.path.includes('..')&&!f.path.includes('\\')&&OK.has(ext(f.path)));
+    if(!out.length)throw new Error('Desteklenen dosya bulunamadı.');
+    // ana HTML'i bul ve index.html yap
+    const htmls=out.filter(f=>/\.html?$/i.test(f.path)).sort((a,b)=>a.path.split('/').length-b.path.split('/').length);
+    if(!htmls.length)throw new Error('HTML dosyası bulunamadı.');
+    const main=htmls.find(f=>/(^|\/)index\.html$/i.test(f.path))||htmls[0];
+    const i=main.path.lastIndexOf('/');
+    const base=i<0?'':main.path.slice(0,i+1);
+    out=out.filter(f=>f.path.startsWith(base)).map(f=>({path:f===main?'index.html':f.path.slice(base.length),b64:f.b64}));
+    const size=out.reduce((s,f)=>s+f.b64.length*.75,0);
+    if(size>40e6)throw new Error('Proje çok büyük (en fazla 40 MB).');
+    files=out;
+    $('finfo').textContent=out.length+' dosya hazır ('+(size/1024).toFixed(0)+' KB) · ana sayfa: '+main.path.split('/').pop();
+  }catch(e){files=[];$('finfo').textContent=e.message}
+}
+
+// ---- Android şablonu
+const x=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/'/g,"\\'");
+const BRIDGE=`
+ class Br{
+  OutputStream os;PackageInstaller.Session ss;int sid;
+  @JavascriptInterface public boolean canInstall(){return Build.VERSION.SDK_INT<26||getPackageManager().canRequestPackageInstalls();}
+  @JavascriptInterface public void allow(){try{Intent i=new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName()));i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);}catch(Exception e){}}
+  @JavascriptInterface public String begin(){try{PackageInstaller pi=getPackageManager().getPackageInstaller();sid=pi.createSession(new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL));ss=pi.openSession(sid);os=ss.openWrite("a.apk",0,-1);return "";}catch(Exception e){return String.valueOf(e);}}
+  @JavascriptInterface public String chunk(String b){try{os.write(Base64.decode(b,Base64.DEFAULT));return "";}catch(Exception e){return String.valueOf(e);}}
+  @JavascriptInterface public String finish(){try{ss.fsync(os);os.close();Intent i=new Intent(MainActivity.this,InstReceiver.class);int f=Build.VERSION.SDK_INT>=31?(PendingIntent.FLAG_MUTABLE|PendingIntent.FLAG_UPDATE_CURRENT):PendingIntent.FLAG_UPDATE_CURRENT;PendingIntent pe=PendingIntent.getBroadcast(MainActivity.this,sid,i,f);ss.commit(pe.getIntentSender());return "";}catch(Exception e){return String.valueOf(e);}}
+ }
+`;
+function template(o){
+  const p=o.pkg, path='app/src/main/java/'+p.replace(/\./g,'/')+'/MainActivity.java';
+  const t={};
+  t['settings.gradle']="pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}\ndependencyResolutionManagement{repositories{google();mavenCentral()}}\nrootProject.name='App'\ninclude ':app'\n";
+  t['build.gradle']="plugins{id 'com.android.application' version '8.2.2' apply false}\n";
+  t['gradle.properties']="org.gradle.jvmargs=-Xmx2g\nandroid.useAndroidX=false\n";
+  t['app/build.gradle']="plugins{id 'com.android.application'}\nandroid{\n namespace '"+p+"'\n compileSdk 34\n defaultConfig{applicationId '"+p+"'\n minSdk 21\n targetSdk 34\n versionCode "+o.vc+"\n versionName '"+o.vn.replace(/'/g,'')+"'}\n compileOptions{sourceCompatibility JavaVersion.VERSION_1_8\n targetCompatibility JavaVersion.VERSION_1_8}\n}\n";
+  t['app/src/main/AndroidManifest.xml']='<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n'
+    +(o.net?'<uses-permission android:name="android.permission.INTERNET"/>\n':'')
+    +(o.inst?'<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>\n':'')
+    +'<application android:label="'+x(o.name)+'"'+(o.icon?' android:icon="@mipmap/ic_launcher"':'')+' android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">\n'
+    +'<activity android:name=".MainActivity" android:exported="true" android:screenOrientation="'+o.ori+'" android:configChanges="orientation|screenSize|keyboardHidden">\n'
+    +'<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>\n</activity>\n'+(o.inst?'<receiver android:name=".InstReceiver" android:exported="false"/>\n':'')+'</application>\n</manifest>\n';
+  t[path]="package "+p+";\nimport android.app.Activity;import android.os.Bundle;import android.view.WindowManager;import android.webkit.*;import android.graphics.Color;import android.content.Intent;import android.net.Uri;import android.app.PendingIntent;import android.content.pm.PackageInstaller;import android.os.Build;import android.provider.Settings;import android.util.Base64;import java.io.OutputStream;\n"
+    +"public class MainActivity extends Activity{\n WebView w;\n ValueCallback<Uri[]> fc;\n @Override protected void onCreate(Bundle b){super.onCreate(b);\n"
+    +(o.fs?"  getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);\n":"")
+    +(o.aw?"  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);\n":"")
+    +"  getWindow().setStatusBarColor(Color.parseColor(\""+o.sc+"\"));\n"
+    +"  w=new WebView(this);setContentView(w);\n  WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(true);s.setAllowContentAccess(false);s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);\n"
+    +"  w.setWebViewClient(new WebViewClient());w.setWebChromeClient(new WebChromeClient(){\n"
+    +"   @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){\n    if(fc!=null)fc.onReceiveValue(null);fc=cb;\n    Intent i=new Intent(Intent.ACTION_GET_CONTENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType(\"*/*\");\n    if(p.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE)i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);\n    try{startActivityForResult(Intent.createChooser(i,null),1);}catch(Exception e){fc=null;return false;}\n    return true;}\n"
+    +"   @Override public void onPermissionRequest(PermissionRequest r){r.deny();}\n  });\n"+(o.inst?"  w.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest rq){if(\"file\".equals(rq.getUrl().getScheme()))return false;try{startActivity(new Intent(Intent.ACTION_VIEW,rq.getUrl()));}catch(Exception e){}return true;}});\n  w.addJavascriptInterface(new Br(),\"AndroidApp\");\n":"")+"  w.loadUrl(\"file:///android_asset/www/index.html\");}\n"
+    +" @Override public void onBackPressed(){if(w.canGoBack())w.goBack();else super.onBackPressed();}\n"
+    +" @Override protected void onActivityResult(int q,int c,Intent d){\n  if(q==1&&fc!=null){Uri[] r=null;\n   if(c==RESULT_OK&&d!=null){if(d.getClipData()!=null){int n=d.getClipData().getItemCount();r=new Uri[n];for(int k=0;k<n;k++)r[k]=d.getClipData().getItemAt(k).getUri();}else if(d.getData()!=null)r=new Uri[]{d.getData()};}\n   fc.onReceiveValue(r);fc=null;}\n  super.onActivityResult(q,c,d);}\n"+(o.inst?BRIDGE:"")+"}\n";
+  if(o.inst)t[path.replace('MainActivity','InstReceiver')]="package "+p+";\nimport android.content.*;import android.content.pm.PackageInstaller;\npublic class InstReceiver extends BroadcastReceiver{\n @Override public void onReceive(Context c,Intent i){\n  if(i.getIntExtra(PackageInstaller.EXTRA_STATUS,-1)==PackageInstaller.STATUS_PENDING_USER_ACTION){\n   Intent a=i.getParcelableExtra(Intent.EXTRA_INTENT);\n   if(a!=null){a.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);c.startActivity(a);}}}}\n";
+  t['.github/workflows/build.yml']=['name: build','on: workflow_dispatch','permissions:','  contents: write','jobs:','  apk:','    runs-on: ubuntu-latest','    steps:',
+    '      - uses: actions/checkout@v4','      - uses: actions/setup-java@v4','        with:','          distribution: temurin','          java-version: "17"',
+    '      - uses: gradle/actions/setup-gradle@v3','        with:','          gradle-version: "8.7"',
+    '      - run: gradle assembleDebug --no-daemon','      - run: cp app/build/outputs/apk/debug/app-debug.apk app.apk',
+    '      - env:','          GH_TOKEN: ${{ github.token }}','        run: gh release create "v${{ github.run_number }}" app.apk --title "APK v${{ github.run_number }}" --notes "Otomatik derleme"','      - name: APK dalina yukle','        run: |','          git config user.name github-actions','          git config user.email actions@users.noreply.github.com','          git checkout --orphan apk','          git rm -rf . -q','          git add app.apk','          git commit -m apk -q','          git push -f origin apk',''].join('\n');
+  return t;
+}
+
+// ---- GitHub
+const EMB='';let tok=EMB||localStorage.getItem('ha_tok')||'';
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com'+path,{...opt,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const e=new Error(r.status+' '+m);e.code=r.status;throw e}
+  return r.status===204?null:r.json();
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function set(p,t,cls){$('bi').style.width=p+'%';$('st').textContent=t;$('st').className=cls||''}
+
+$('go').onclick=async()=>{
+  const o={name:$('name').value.trim(),pkg:$('pkg').value.trim(),vn:$('vn').value.trim()||'1.0',vc:parseInt($('vc').value)||1,sc:$('sc').value,ori:$('ori').value,fs:$('fs').checked,aw:$('aw').checked,net:$('net').checked,inst:true};
+  $('prog').hidden=false;$('res').innerHTML='';
+  if(!files.length)return set(0,'Önce proje dosyalarını seç.','er');
+  if(!o.name)return set(0,'Uygulama adı boş olamaz.','er');
+  if(!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(o.pkg))return set(0,'Paket adı geçersiz. Örnek: com.ornek.uygulama (küçük harf, en az iki bölüm).','er');
+  if(!/^[\w.-]{1,40}$/.test(o.vn))return set(0,'Sürüm sadece harf, rakam, nokta ve tire içerebilir.','er');
+  ['name','pkg','vn','vc','sc','ori'].forEach(k=>localStorage.setItem('ha_'+k,$(k).value));
+  if(!tok){const v=$('tki').value.trim();if(!v){$('tkbox').hidden=false;return set(0,'GitHub anahtarını gir.','er')}tok=v;localStorage.setItem('ha_tok',tok)}
+  $('go').disabled=true;
+  try{
+    const ic=$('ic').files[0];
+    o.icon=ic?await b64(ic):(window.__selfIcon||null);
+    set(3,'GitHub hesabı doğrulanıyor...');
+    const me=await gh('/user');
+    const repoName='apk-'+o.pkg.replace(/\./g,'-');
+    set(8,'Depo hazırlanıyor...');
+    let repo;
+    try{repo=await gh('/repos/'+me.login+'/'+repoName)}
+    catch(e){if(e.code!==404)throw e;repo=await gh('/user/repos',{method:'POST',body:JSON.stringify({name:repoName,auto_init:true,private:false,description:o.name+' (HTML to APK)'})})}
+    const br=repo.default_branch||'main';
+    let head;
+    for(let i=0;i<8;i++){try{head=(await gh('/repos/'+me.login+'/'+repoName+'/git/ref/heads/'+br)).object.sha;break}catch(e){await sleep(1500)}}
+    if(!head)throw new Error('Depo dalı bulunamadı, tekrar dene.');
+    const R='/repos/'+me.login+'/'+repoName;
+    const all=[];
+    const t=template(o);
+    for(const [p,c] of Object.entries(t))all.push({path:p,content:btoa(unescape(encodeURIComponent(c)))});
+    if(o.icon)all.push({path:'app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',content:o.icon});
+    files.forEach(f=>all.push({path:'app/src/main/assets/www/'+f.path,content:f.b64}));
+    const tree=[];
+    for(let i=0;i<all.length;i++){
+      set(12+Math.round(i/all.length*30),'Dosyalar yükleniyor ('+(i+1)+'/'+all.length+')...');
+      const b=await gh(R+'/git/blobs',{method:'POST',body:JSON.stringify({content:all[i].content,encoding:'base64'})});
+      tree.push({path:all[i].path,mode:'100644',type:'blob',sha:b.sha});
+    }
+    set(45,'Proje kaydediliyor...');
+    const tr=await gh(R+'/git/trees',{method:'POST',body:JSON.stringify({tree})});
+    const cm=await gh(R+'/git/commits',{method:'POST',body:JSON.stringify({message:'APK projesi '+o.vn,tree:tr.sha,parents:[head]})});
+    await gh(R+'/git/refs/heads/'+br,{method:'PATCH',body:JSON.stringify({sha:cm.sha,force:true})});
+    set(50,'Derleme başlatılıyor...');
+    const t0=Date.now()-15000;
+    let started=false;
+    for(let i=0;i<10;i++){
+      try{await gh(R+'/actions/workflows/build.yml/dispatches',{method:'POST',body:JSON.stringify({ref:br})});started=true;break}
+      catch(e){if(e.code===401)throw e;await sleep(4000)}
+    }
+    if(!started)throw new Error('Derleme başlatılamadı. Token\'da "workflow" izni olduğundan emin ol.');
+    let run=null;
+    for(let i=0;i<60;i++){
+      await sleep(8000);
+      const l=await gh(R+'/actions/runs?event=workflow_dispatch&per_page=5');
+      run=(l.workflow_runs||[]).find(r=>new Date(r.created_at).getTime()>=t0)||null;
+      if(!run){set(52,'Sunucu sırası bekleniyor...');continue}
+      if(run.status==='completed')break;
+      set(Math.min(92,55+i*1.2),run.status==='queued'?'Derleme sırada bekliyor...':'Android uygulaması derleniyor (birkaç dakika sürer)...');
+    }
+    if(!run||run.status!=='completed')throw new Error('Derleme çok uzun sürdü. GitHub deposundaki Actions sekmesinden kontrol et.');
+    if(run.conclusion!=='success'){
+      $('res').innerHTML='<p class="note">Detaylı hata kaydı: <a href="'+run.html_url+'" target="_blank">derleme sayfasını aç</a>. Sık nedenler: bozuk simge dosyası veya geçersiz uygulama adı.</p>';
+      throw new Error('Derleme başarısız oldu.');
+    }
+    set(96,'APK bağlantısı alınıyor...');
+    const rel=await gh(R+'/releases/latest');
+    const a=(rel.assets||[])[0];
+    if(!a)throw new Error('APK dosyası bulunamadı.');
+    set(100,'APK hazır!','ok');
+    const ab=window.AndroidApp, aurl='https://api.github.com'+R+'/releases/assets/'+a.id;
+    $('res').innerHTML='<button class="btn" id="ins" style="margin-top:12px">📲 APK\'yı kur</button><button class="btn gh" id="dl" style="margin-top:10px;flex:none">İndir</button><p class="note" id="dn"></p>';
+    let blob=null;
+    const msg=t=>$('dn').textContent=t;
+    async function getBlob(){
+      if(blob)return blob;
+      msg('APK indiriliyor...');
+      const meta=await gh(R+'/contents/app.apk?ref=apk');
+      const bl=await gh(R+'/git/blobs/'+meta.sha);
+      const bin=atob(bl.content.replace(/\s/g,'')),u8=new Uint8Array(bin.length);
+      for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+      blob=new Blob([u8],{type:'application/vnd.android.package-archive'});return blob;
+    }
+    if($('dl'))$('dl').onclick=async()=>{
+      try{
+        const b=await getBlob(),u=URL.createObjectURL(b),l=document.createElement('a');
+        l.href=u;l.download=(o.name.replace(/[^\w-]+/g,'_')||'uygulama')+'.apk';document.body.appendChild(l);l.click();l.remove();
+        msg('İndirme tamamlandı ('+(b.size/1048576).toFixed(1)+' MB). Dosyaya dokunarak kur.');
+      }catch(e){msg('Hata: '+e.message+' (CORS engeli olabilir, alternatif bağlantıyı kullan)')}
+    };
+    if($('ins'))$('ins').onclick=async()=>{
+      try{
+        if(!ab){msg('Bu kopyada uygulama içi kurulum yok. En başa dönüp "Kurulum destekli sürümü derle" tuşuna bas.');return}
+        if(!ab.canInstall()){ab.allow();msg('Açılan ayarda bu uygulama için izni aç, geri dönüp "APK\'yı kur"a tekrar bas.');return}
+        const b=await getBlob();
+        let e=ab.begin();if(e)throw new Error(e);
+        const buf=new Uint8Array(await b.arrayBuffer()),CH=393216;
+        for(let p=0;p<buf.length;p+=CH){
+          const part=buf.subarray(p,p+CH);let str='';
+          for(let k=0;k<part.length;k+=8192)str+=String.fromCharCode.apply(null,part.subarray(k,k+8192));
+          e=ab.chunk(btoa(str));if(e)throw new Error(e);
+          msg('Kuruluma hazırlanıyor %'+Math.min(100,Math.round((p+CH)/buf.length*100)));
+        }
+        e=ab.finish();if(e)throw new Error(e);
+        msg('Kurulum ekranı açılıyor...');
+      }catch(e){msg('Hata: '+e.message)}
+    };
+  }catch(e){
+    let m=e.message;
+    if(e.code===401)m='GitHub anahtarı geçersiz. Yeni bir token oluştur.';
+    else if(e.code===403)m='GitHub izin vermedi. Token\'da "repo" ve "workflow" kutuları işaretli mi?';
+    set(0,'Hata: '+m,'er');
+  }finally{$('go').disabled=false}
+};
+
+// ---- arayüz: aşamalı sihirbaz
+let cur=1;
+function show(n,back){
+  cur=n;
+  document.querySelectorAll('.step').forEach((e,i)=>{e.classList.toggle('on',i+1===n);e.classList.toggle('back',!!back)});
+  document.querySelectorAll('#stp .dot').forEach((d,i)=>{d.classList.toggle('act',i+1===n);d.classList.toggle('done',i+1<n);d.firstChild.textContent=i+1<n?'✓':String(i+1)});
+  document.querySelectorAll('#stp .line i').forEach((l,i)=>l.style.width=(i+1<n?100:0)+'%');
+  if(n===3)summary();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function summary(){
+  const li=(k,v)=>'<li><span>'+k+'</span><b>'+String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</b></li>';
+  $('sum').innerHTML=li('Uygulama',$('name').value)+li('Paket',$('pkg').value)+li('Sürüm',$('vn').value+' ('+$('vc').value+')')+li('Dosya',files.length+' dosya')+li('Yön',$('ori').selectedOptions[0].text)+li('Seçenekler',[$('fs').checked&&'Tam ekran',$('aw').checked&&'Ekran açık',$('net').checked&&'İnternet'].filter(Boolean).join(', ')||'—');
+}
+$('n1').onclick=()=>{if(!files.length){shake($('drop'));return}show(2)};
+$('n2').onclick=()=>{
+  if(!$('name').value.trim()){shake($('name'));$('name').focus();return}
+  if(!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test($('pkg').value.trim())){shake($('pkg'));$('pkg').focus();return}
+  show(3)};
+$('b2').onclick=()=>show(1,true);
+$('b3').onclick=()=>show(2,true);
+$('ic').addEventListener('change',e=>{const f=e.target.files[0],p=$('icp');if(f){p.src=URL.createObjectURL(f);p.style.display='block'}else p.style.display='none'});
+
+
+// ---- kendini kurulum destekli derle
+if(!window.AndroidApp)$('selfb').hidden=false;
+$('selfgo').onclick=()=>{
+  files=[{path:'index.html',b64:btoa(unescape(encodeURIComponent(SRC)))}];
+  window.__selfIcon=SELF_ICON;
+  $('name').value='HTML to APK';$('pkg').value='com.htmltoapk.builder';$('vn').value='1.0';$('vc').value='1';$('sc').value='#0b0d1c';$('net').checked=true;$('ori').value='unspecified';
+  $('finfo').textContent='Bu araç hazır ('+Math.round(SRC.length/1024)+' KB)';
+  show(3);
+};
+</script></body></html>
