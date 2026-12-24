@@ -151,7 +151,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;margin-top:18px}
 <h2>Hazırız</h2>
 <p class="hint">Özeti kontrol et ve derlemeyi başlat. Derleme ücretsiz GitHub sunucularında yapılır.</p>
 <ul class="sum" id="sum"></ul>
-<div class="selfb" id="tkbox" hidden=""><b>🔑 GitHub anahtarı</b><p>Bir kez gir, bu cihazda saklanır. (github.com/settings/tokens → classic, repo + workflow)</p><input type="password" id="tki" placeholder="ghp_..."></div>
+<div class="selfb" id="tkbox" hidden=""><b>🔑 GitHub anahtarı</b><p>Bir kez gir, bu cihazda saklanır. (github.com/settings/tokens → classic, repo + workflow + delete_repo)</p><input type="password" id="tki" placeholder="ghp_..."></div>
 <button class="btn" id="go">🚀 APK oluştur</button>
 <div id="prog" hidden="">
 <div class="bar"><i id="bi"></i></div>
@@ -251,10 +251,11 @@ function template(o){
     +" @Override protected void onActivityResult(int q,int c,Intent d){\n  if(q==1&&fc!=null){Uri[] r=null;\n   if(c==RESULT_OK&&d!=null){if(d.getClipData()!=null){int n=d.getClipData().getItemCount();r=new Uri[n];for(int k=0;k<n;k++)r[k]=d.getClipData().getItemAt(k).getUri();}else if(d.getData()!=null)r=new Uri[]{d.getData()};}\n   fc.onReceiveValue(r);fc=null;}\n  super.onActivityResult(q,c,d);}\n"+(o.inst?BRIDGE:"")+"}\n";
   if(o.inst)t[path.replace('MainActivity','InstReceiver')]="package "+p+";\nimport android.content.*;import android.content.pm.PackageInstaller;\npublic class InstReceiver extends BroadcastReceiver{\n @Override public void onReceive(Context c,Intent i){\n  if(i.getIntExtra(PackageInstaller.EXTRA_STATUS,-1)==PackageInstaller.STATUS_PENDING_USER_ACTION){\n   Intent a=i.getParcelableExtra(Intent.EXTRA_INTENT);\n   if(a!=null){a.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);c.startActivity(a);}}}}\n";
   t['.github/workflows/build.yml']=['name: build','on: workflow_dispatch','permissions:','  contents: write','jobs:','  apk:','    runs-on: ubuntu-latest','    steps:',
-    '      - uses: actions/checkout@v4','      - uses: actions/setup-java@v4','        with:','          distribution: temurin','          java-version: "17"',
-    '      - uses: gradle/actions/setup-gradle@v3','        with:','          gradle-version: "8.7"',
-    '      - run: gradle assembleDebug --no-daemon','      - run: cp app/build/outputs/apk/debug/app-debug.apk app.apk',
-    '      - env:','          GH_TOKEN: ${{ github.token }}','        run: gh release create "v${{ github.run_number }}" app.apk --title "APK v${{ github.run_number }}" --notes "Otomatik derleme"','      - name: APK dalina yukle','        run: |','          git config user.name github-actions','          git config user.email actions@users.noreply.github.com','          git checkout --orphan apk','          git rm -rf . -q','          git add app.apk','          git commit -m apk -q','          git push -f origin apk',''].join('\n');
+    '      - uses: actions/checkout@v4',
+    '      - uses: gradle/actions/setup-gradle@v3','        with:','          gradle-version: "8.7"','          cache-disabled: true',
+    '      - name: Derle','        run: |','          export JAVA_HOME=${JAVA_HOME_17_X64:-$JAVA_HOME}','          gradle assembleDebug --no-daemon --parallel --configure-on-demand',
+    '          cp app/build/outputs/apk/debug/app-debug.apk app.apk',
+    '      - name: APK dalina yukle','        run: |','          git config user.name github-actions','          git config user.email actions@users.noreply.github.com','          git checkout --orphan apk','          git rm -rf . -q','          git add app.apk','          git commit -m apk -q','          git push -f origin apk',''].join('\n');
   return t;
 }
 
@@ -311,34 +312,29 @@ $('go').onclick=async()=>{
     set(50,'Derleme başlatılıyor...');
     const t0=Date.now()-15000;
     let started=false;
-    for(let i=0;i<10;i++){
+    for(let i=0;i<20;i++){
       try{await gh(R+'/actions/workflows/build.yml/dispatches',{method:'POST',body:JSON.stringify({ref:br})});started=true;break}
-      catch(e){if(e.code===401)throw e;await sleep(4000)}
+      catch(e){if(e.code===401)throw e;await sleep(2000)}
     }
     if(!started)throw new Error('Derleme başlatılamadı. Token\'da "workflow" izni olduğundan emin ol.');
     let run=null;
-    for(let i=0;i<60;i++){
-      await sleep(8000);
+    for(let i=0;i<160;i++){
+      await sleep(3000);
       const l=await gh(R+'/actions/runs?event=workflow_dispatch&per_page=5');
       run=(l.workflow_runs||[]).find(r=>new Date(r.created_at).getTime()>=t0)||null;
       if(!run){set(52,'Sunucu sırası bekleniyor...');continue}
       if(run.status==='completed')break;
-      set(Math.min(92,55+i*1.2),run.status==='queued'?'Derleme sırada bekliyor...':'Android uygulaması derleniyor (birkaç dakika sürer)...');
+      set(Math.min(92,55+i*0.45),run.status==='queued'?'Derleme sırada bekliyor...':'Android uygulaması derleniyor (birkaç dakika sürer)...');
     }
     if(!run||run.status!=='completed')throw new Error('Derleme çok uzun sürdü. GitHub deposundaki Actions sekmesinden kontrol et.');
     if(run.conclusion!=='success'){
       $('res').innerHTML='<p class="note">Detaylı hata kaydı: <a href="'+run.html_url+'" target="_blank">derleme sayfasını aç</a>. Sık nedenler: bozuk simge dosyası veya geçersiz uygulama adı.</p>';
       throw new Error('Derleme başarısız oldu.');
     }
-    set(96,'APK bağlantısı alınıyor...');
-    const rel=await gh(R+'/releases/latest');
-    const a=(rel.assets||[])[0];
-    if(!a)throw new Error('APK dosyası bulunamadı.');
-    set(100,'APK hazır!','ok');
-    const ab=window.AndroidApp, aurl='https://api.github.com'+R+'/releases/assets/'+a.id;
-    $('res').innerHTML='<button class="btn" id="ins" style="margin-top:12px">📲 APK\'yı kur</button><button class="btn gh" id="dl" style="margin-top:10px;flex:none">İndir</button><p class="note" id="dn"></p>';
+    set(97,'APK cihaza indiriliyor...');
+    const ab=window.AndroidApp;
     let blob=null;
-    const msg=t=>$('dn').textContent=t;
+    const msg=t=>{if($('dn'))$('dn').textContent=t};
     async function getBlob(){
       if(blob)return blob;
       msg('APK indiriliyor...');
@@ -348,6 +344,18 @@ $('go').onclick=async()=>{
       for(let k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
       blob=new Blob([u8],{type:'application/vnd.android.package-archive'});return blob;
     }
+    let got=false,delNote='';
+    try{await getBlob();got=true}catch(e){delNote='APK otomatik indirilemedi, depo silinmedi: '+e.message}
+    if(got){
+      if((repo.description||'').endsWith('(HTML to APK)')){
+        set(98,'Depo siliniyor...');
+        try{await gh(R,{method:'DELETE'});delNote='Depo GitHub\'dan silindi, projen artık kimseye görünmez.'}
+        catch(e){delNote=(e.code===403||e.code===404)?'Depo silinemedi: token\'a "delete_repo" yetkisi ekle (github.com/settings/tokens).':'Depo silinemedi: '+e.message}
+      }
+    }
+    set(100,'APK hazır!','ok');
+    $('res').innerHTML='<button class="btn" id="ins" style="margin-top:12px">📲 APK\'yı kur</button><button class="btn gh" id="dl" style="margin-top:10px;flex:none">İndir</button><p class="note" id="dn"></p>';
+    msg(delNote);
     if($('dl'))$('dl').onclick=async()=>{
       try{
         const b=await getBlob(),u=URL.createObjectURL(b),l=document.createElement('a');
@@ -375,7 +383,7 @@ $('go').onclick=async()=>{
   }catch(e){
     let m=e.message;
     if(e.code===401)m='GitHub anahtarı geçersiz. Yeni bir token oluştur.';
-    else if(e.code===403)m='GitHub izin vermedi. Token\'da "repo" ve "workflow" kutuları işaretli mi?';
+    else if(e.code===403)m='GitHub izin vermedi. Token\'da "repo", "workflow" ve "delete_repo" kutuları işaretli mi?';
     set(0,'Hata: '+m,'er');
   }finally{$('go').disabled=false}
 };
